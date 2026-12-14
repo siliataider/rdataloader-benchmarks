@@ -4,8 +4,12 @@
     "title": "SUSY PNN",
     "experiment": "ATLAS",
     "use_case": "SM vs SUSY event classification (parameterized NN)",
-    "result": "**2.5–5.6× faster epochs** than Pandas / HuggingFace pipelines loading Parquet data with PyTorch",
-    "speedup": {"min": 2.5, "max": 5.6, "what": "epoch time vs Pandas / HuggingFace on Parquet"},
+    "result": "**2.5–7.2× faster epochs** than the pandas CSV and Hugging Face Parquet pipelines with PyTorch",
+    "speedup": {
+      "min": 2.5,
+      "max": 7.2,
+      "what": "mean epoch time vs pandas CSV (2.5×) and Hugging Face Parquet (7.2×)"
+    },
     "status": "done",
     "author": "Martin Foll",
     "upstream": null,
@@ -21,7 +25,11 @@
     "experiment": "ATLAS",
     "use_case": "e/γ trigger identification (CNN)",
     "result": "**Conversion step eliminated** (to Parquet) **and 4.8× speedup**",
-    "speedup": {"min": 4.8, "max": 4.8, "what": "training time vs uproot + awkward + Parquet"},
+    "speedup": {
+      "min": 4.8,
+      "max": 4.8,
+      "what": "training time vs uproot + awkward + Parquet"
+    },
     "status": "done",
     "author": null,
     "upstream": "solarisu/OpenFastML",
@@ -37,7 +45,11 @@
     "experiment": "CMS",
     "use_case": "Data-loading backend (NEEDLE framework)",
     "result": "**4× faster training** than the default uproot + dask-awkward backend; native integration under discussion",
-    "speedup": {"min": 4.0, "max": 4.0, "what": "training time vs uproot + dask-awkward"},
+    "speedup": {
+      "min": 4.0,
+      "max": 4.0,
+      "what": "training time vs uproot + dask-awkward"
+    },
     "status": "done",
     "author": null,
     "upstream": "needle-sbi/needle-sbi",
