@@ -29,7 +29,10 @@ jobs:
 
       - name: Move submodules to the latest rdataloader commit
         if: github.event_name != 'push'
-        run: git submodule update --remote
+        # actions/checkout only fetches the commit recorded for each submodule, so fetch the branch first
+        run: |
+          git submodule foreach --quiet 'git fetch --quiet --depth=1 origin +refs/heads/rdataloader:refs/remotes/origin/rdataloader'
+          git submodule update --remote
 
       - name: Build dashboard
         run: python3 tools/build_dashboard.py
