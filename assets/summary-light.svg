@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Summary">
+<rect x="0.5" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="16.0" y="44" font-size="28" font-weight="600" fill="#1f2328">8</text>
+<text x="16.0" y="72" font-size="13" fill="#59636e">use cases</text>
+<rect x="182.9" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="198.4" y="44" font-size="28" font-weight="600" fill="#1f2328">6</text>
+<text x="198.4" y="72" font-size="13" fill="#59636e">experiments and projects</text>
+<rect x="365.3" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="380.8" y="44" font-size="28" font-weight="600" fill="#1f2328">4</text>
+<text x="380.8" y="72" font-size="13" fill="#59636e">proofs of concept done</text>
+<rect x="547.7" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="563.2" y="44" font-size="28" font-weight="600" fill="#1f2328">7</text>
+<text x="563.2" y="72" font-size="13" fill="#59636e">rerunnable repositories</text>
+<rect x="730.1" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="745.6" y="44" font-size="28" font-weight="600" fill="#1f2328">up to 5.6×</text>
+<text x="745.6" y="72" font-size="13" fill="#59636e">faster data loading</text>
+</svg>

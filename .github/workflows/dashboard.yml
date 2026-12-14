@@ -1,6 +1,6 @@
 name: dashboard
 
-# Rebuild the README table and the GitHub Pages site:
+# Rebuild the dashboard in README.md and its images in assets/:
 #  - when something is pushed to main (for example a new benchmark),
 #  - every day and on demand, after moving the submodules to the latest commit of their rdataloader branch.
 on:
@@ -12,8 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: dashboard
@@ -38,26 +36,13 @@ jobs:
         run: python3 tools/build_dashboard.py
 
       # Commits made with GITHUB_TOKEN do not start a new run of this workflow, so there is no loop
-      - name: Commit the updated submodules and README
+      - name: Commit the updated submodules and dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md benchmarks
+          git add README.md assets benchmarks
           if ! git diff --cached --quiet; then
             git commit -m "Update the dashboard"
             git push
           fi
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

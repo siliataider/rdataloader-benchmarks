@@ -4,19 +4,30 @@ Real training workflows, each run once with its original data loading and once w
 [`RDataLoader`](https://root.cern/doc/master/group__Py__ML.html), using the latest ROOT from
 `pip install root`.
 
-Dashboard: https://siliataider.github.io/rdataloader-benchmarks/
-
 <!-- dashboard:start -->
-| Experiment | Use case | Result | Status | Links |
-|---|---|---|---|---|
-| **ATLAS** | SM vs SUSY event classification (parameterized NN) | **2.5–5.6× faster epochs** than Pandas / HuggingFace pipelines loading Parquet data with PyTorch | ✓ PoC done | [code](https://github.com/siliataider/susy-pnn/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/susy-pnn/compare/main...rdataloader) |
-|  | e/γ trigger identification (CNN) | **Conversion step eliminated** (to Parquet) **and 4.8× speedup** | ✓ PoC done | [code](https://github.com/siliataider/OpenFastML/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/OpenFastML/compare/main...rdataloader) |
-| **CMS** | Data-loading backend (NEEDLE framework) | **4× faster training** than the default uproot + dask-awkward backend; native integration under discussion | ✓ PoC done | [code](https://github.com/siliataider/needle-sbi/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/needle-sbi/compare/main...rdataloader) |
-|  | Particle-flow reconstruction (MLPF) | Initial discussions with maintainer | ○ scoping | [code](https://github.com/siliataider/particleflow/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/particleflow/compare/main...rdataloader) |
-| **LHCb** | Flavour tagging (heterogeneous GNN) | Initial discussions with maintainer | ○ scoping |  |
-| **ALICE** | TPC PID calibration (parameterized NN) | This benchmark **drove a series of optimization PRs** leading to the optimization of the eager loading strategy | ✓ PoC done | [code](https://github.com/siliataider/alice-tpc-pid/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/alice-tpc-pid/compare/main...rdataloader) |
-| **SHiP - SND@LHC** | Calorimeter PID (CNN) | **Intermediate files eliminated**: replaces multi-step custom loading, shuffling and splitting logic | ⟳ in progress | [code](https://github.com/siliataider/calopid/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/calopid/compare/main...rdataloader) |
-| **Geant4 fast simulation** | Calorimeter shower generation (diffusion transformer) | HDF5 input replaced by RDataLoader in training and validation | ⟳ in progress | [code](https://github.com/siliataider/diffusion4sim/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/diffusion4sim/compare/master...rdataloader) |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/summary-dark.svg">
+  <img alt="Summary of the benchmarks" src="assets/summary-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/speedup-dark.svg">
+  <img alt="Speedup over the original data loading, per benchmark" src="assets/speedup-light.svg" width="100%">
+</picture>
+
+<sub>No speedup number yet: MLPF, Flavour tagging, ALICE TPC PID, AdvSND calopid, diffusion4sim (CaloDiT).</sub>
+
+<table>
+<tr><th>Experiment</th><th>Use case <sub>(click for details)</sub></th><th>Result</th><th>Status</th></tr>
+<tr><td><b>ATLAS</b></td><td><details><summary><b>SM vs SUSY event classification (parameterized NN)</b></summary><b>Training:</b> PyTorch<br><b>What is compared:</b> CSV vs Parquet vs RDataLoader, parametrised neural network on 193 ATLAS Open Data samples<br><b>Original code:</b> by Martin Foll<br><b>Rerun it:</b> <a href="https://github.com/siliataider/susy-pnn/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/susy-pnn/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td><b>2.5–5.6× faster epochs</b> than Pandas / HuggingFace pipelines loading Parquet data with PyTorch</td><td nowrap>✓ PoC done</td></tr>
+<tr><td></td><td><details><summary><b>e/γ trigger identification (CNN)</b></summary><b>Training:</b> QKeras<br><b>What is compared:</b> uproot + awkward + Parquet vs RDataFrame + RDataLoader, quantised CNN for electron/photon classification<br><b>Original project:</b> <a href="https://github.com/solarisu/OpenFastML">solarisu/OpenFastML</a><br><b>Rerun it:</b> <a href="https://github.com/siliataider/OpenFastML/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/OpenFastML/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td><b>Conversion step eliminated</b> (to Parquet) <b>and 4.8× speedup</b></td><td nowrap>✓ PoC done</td></tr>
+<tr><td><b>CMS</b></td><td><details><summary><b>Data-loading backend (NEEDLE framework)</b></summary><b>Training:</b> Lightning<br><b>What is compared:</b> dask_awkward on Parquet and on ROOT vs RDataLoader, full law/luigi training pipeline on FAIR Universe HiggsML (157M events)<br><b>Original project:</b> <a href="https://github.com/needle-sbi/needle-sbi">needle-sbi/needle-sbi</a><br><b>Rerun it:</b> <a href="https://github.com/siliataider/needle-sbi/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/needle-sbi/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td><b>4× faster training</b> than the default uproot + dask-awkward backend; native integration under discussion</td><td nowrap>✓ PoC done</td></tr>
+<tr><td></td><td><details><summary><b>Particle-flow reconstruction (MLPF)</b></summary><b>Training:</b> PyTorch<br><b>What is compared:</b> array_record + PyTorch DataLoader vs RDataLoader, machine-learned particle flow training<br><b>Original project:</b> <a href="https://github.com/jpata/particleflow">jpata/particleflow</a><br><b>Rerun it:</b> <a href="https://github.com/siliataider/particleflow/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/particleflow/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td>Initial discussions with maintainer</td><td nowrap>○ scoping</td></tr>
+<tr><td><b>LHCb</b></td><td><details><summary><b>Flavour tagging (heterogeneous GNN)</b></summary><b>Repository:</b> not created yet<br><b>Last run:</b> not run yet</details></td><td>Initial discussions with maintainer</td><td nowrap>○ scoping</td></tr>
+<tr><td><b>ALICE</b></td><td><details><summary><b>TPC PID calibration (parameterized NN)</b></summary><b>Training:</b> PyTorch<br><b>What is compared:</b> In-memory uproot loader vs RDataLoader (eager), 7.3M rows x 11 float columns from a TTree<br><b>Original code:</b> by Christian Sonnabend<br><b>Rerun it:</b> <a href="https://github.com/siliataider/alice-tpc-pid/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/alice-tpc-pid/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td>This benchmark <b>drove a series of optimization PRs</b> leading to the optimization of the eager loading strategy</td><td nowrap>✓ PoC done</td></tr>
+<tr><td><b>SHiP - SND@LHC</b></td><td><details><summary><b>Calorimeter PID (CNN)</b></summary><b>Training:</b> Keras<br><b>What is compared:</b> uproot vs RDataLoader, CNN regression of the neutrino energy from detector hit maps (490k values per event)<br><b>Original project:</b> <a href="https://github.com/olantwin/calopid">olantwin/calopid</a><br><b>Rerun it:</b> <a href="https://github.com/siliataider/calopid/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/calopid/compare/main...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td><b>Intermediate files eliminated</b>: replaces multi-step custom loading, shuffling and splitting logic</td><td nowrap>⟳ in progress</td></tr>
+<tr><td><b>Geant4 fast simulation</b></td><td><details><summary><b>Calorimeter shower generation (diffusion transformer)</b></summary><b>Training:</b> PyTorch + Accelerate<br><b>What is compared:</b> HDF5 vs RDataLoader, diffusion model for fast calorimeter shower simulation<br><b>Original project:</b> <a href="https://gitlab.cern.ch/fastsim/diffusion4sim">fastsim/diffusion4sim</a><br><b>Rerun it:</b> <a href="https://github.com/siliataider/diffusion4sim/tree/rdataloader/rdataloader-benchmark">code and instructions</a> · <a href="https://github.com/siliataider/diffusion4sim/compare/master...rdataloader">changes for RDataLoader</a><br><b>Last run:</b> not run yet</details></td><td>HDF5 input replaced by RDataLoader in training and validation</td><td nowrap>⟳ in progress</td></tr>
+</table>
 <!-- dashboard:end -->
 
 ## How it is organized
@@ -43,7 +54,7 @@ git clone --recursive https://github.com/siliataider/rdataloader-benchmarks.git
    ```bash
    git submodule add -b rdataloader https://github.com/siliataider/<name>.git benchmarks/<name>
    ```
-4. Push. The `dashboard` workflow rebuilds this README's table and the Pages site.
+4. Push. The `dashboard` workflow rebuilds the dashboard above (README table and `assets/` images).
 
 The workflow also runs every day and on demand (Actions → dashboard → Run workflow). It moves every
 submodule to the latest commit of its `rdataloader` branch, so new results show up without
@@ -66,4 +77,5 @@ changing this repository by hand.
 }
 ```
 
-`tools/build_dashboard.py` reads these files and `benchmarks.json`.
+`tools/build_dashboard.py` reads these files and `benchmarks.json`, and writes the dashboard at the top of
+this README and its images in `assets/`.
