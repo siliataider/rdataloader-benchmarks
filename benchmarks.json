@@ -1,0 +1,72 @@
+[
+  {
+    "name": "alice-tpc-pid",
+    "title": "ALICE TPC PID",
+    "author": "Christian Sonnabend",
+    "upstream": null,
+    "upstream_url": null,
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "needle-sbi",
+    "title": "NEEDLE",
+    "author": null,
+    "upstream": "needle-sbi/needle-sbi",
+    "upstream_url": "https://github.com/needle-sbi/needle-sbi",
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "particleflow",
+    "title": "MLPF",
+    "author": null,
+    "upstream": "jpata/particleflow",
+    "upstream_url": "https://github.com/jpata/particleflow",
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "calopid",
+    "title": "AdvSND calopid",
+    "author": null,
+    "upstream": "olantwin/calopid",
+    "upstream_url": "https://github.com/olantwin/calopid",
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "diffusion4sim",
+    "title": "diffusion4sim (CaloDiT)",
+    "author": null,
+    "upstream": "fastsim/diffusion4sim (CERN GitLab)",
+    "upstream_url": "https://gitlab.cern.ch/fastsim/diffusion4sim",
+    "base": "master",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "susy-pnn",
+    "title": "SUSY PNN (ATLAS Open Data)",
+    "author": "Martin Foll",
+    "upstream": null,
+    "upstream_url": null,
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  },
+  {
+    "name": "OpenFastML",
+    "title": "OpenFastML",
+    "author": null,
+    "upstream": "JazzyJonah/OpenFastML (fork of solarisu/OpenFastML)",
+    "upstream_url": "https://github.com/solarisu/OpenFastML",
+    "base": "main",
+    "compares": "TODO",
+    "status": "skeleton"
+  }
+]

@@ -1,0 +1,28 @@
+[submodule "benchmarks/alice-tpc-pid"]
+	path = benchmarks/alice-tpc-pid
+	url = https://github.com/siliataider/alice-tpc-pid.git
+	branch = rdataloader
+[submodule "benchmarks/needle-sbi"]
+	path = benchmarks/needle-sbi
+	url = https://github.com/siliataider/needle-sbi.git
+	branch = rdataloader
+[submodule "benchmarks/particleflow"]
+	path = benchmarks/particleflow
+	url = https://github.com/siliataider/particleflow.git
+	branch = rdataloader
+[submodule "benchmarks/calopid"]
+	path = benchmarks/calopid
+	url = https://github.com/siliataider/calopid.git
+	branch = rdataloader
+[submodule "benchmarks/diffusion4sim"]
+	path = benchmarks/diffusion4sim
+	url = https://github.com/siliataider/diffusion4sim.git
+	branch = rdataloader
+[submodule "benchmarks/susy-pnn"]
+	path = benchmarks/susy-pnn
+	url = https://github.com/siliataider/susy-pnn.git
+	branch = rdataloader
+[submodule "benchmarks/OpenFastML"]
+	path = benchmarks/OpenFastML
+	url = https://github.com/siliataider/OpenFastML.git
+	branch = rdataloader
