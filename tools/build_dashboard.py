@@ -25,7 +25,9 @@ def load():
     for b in benchmarks:
         results = ROOT_DIR / "benchmarks" / b["name"] / "rdataloader-benchmark" / "results" / "latest.json"
         b["results"] = json.loads(results.read_text()) if results.is_file() else None
-        b["repo_url"] = f"https://github.com/{GITHUB_USER}/{b['name']}/tree/rdataloader/rdataloader-benchmark"
+        repo = f"https://github.com/{GITHUB_USER}/{b['name']}"
+        b["repo_url"] = f"{repo}/tree/rdataloader/rdataloader-benchmark"
+        b["diff_url"] = f"{repo}/compare/{b['base']}...rdataloader"
     return benchmarks
 
 
@@ -35,12 +37,24 @@ def last_run(r):
     return f"{r.get('date', '?')}, ROOT {r.get('root_version', '?')}", r.get("summary", "")
 
 
+def origin_md(b):
+    if b["upstream_url"]:
+        return f"[{b['upstream']}]({b['upstream_url']})"
+    return f"original code by {b['author']}"
+
+
 def markdown_table(benchmarks):
-    rows = ["| Benchmark | Upstream | What is compared | Last run | Result |", "|---|---|---|---|---|"]
+    rows = [
+        "| Benchmark | Training | What is compared | Original | Status | Last run | Result | Links |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
     for b in benchmarks:
-        upstream = f"[{b['upstream']}]({b['upstream_url']})" if b["upstream_url"] else (b["author"] or "")
         run, summary = last_run(b["results"])
-        rows.append(f"| [{b['title']}]({b['repo_url']}) | {upstream} | {b['compares']} | {run} | {summary} |")
+        links = f"[code]({b['repo_url']}) · [changes]({b['diff_url']})"
+        rows.append(
+            f"| **{b['title']}** | {b['training']} | {b['compares']} | {origin_md(b)} | {b['status']} "
+            f"| {run} | {summary} | {links} |"
+        )
     return "\n".join(rows)
 
 
@@ -63,14 +77,15 @@ def site(benchmarks):
         upstream = (
             f"<a href='{b['upstream_url']}'>{html.escape(b['upstream'])}</a>"
             if b["upstream_url"]
-            else html.escape(b["author"] or "")
+            else f"original code by {html.escape(b['author'] or '')}"
         )
         machine = f" on {html.escape(r['machine'])}" if r and r.get("machine") else ""
         cards.append(
             f"""<section class='card'>
-  <h2><a href='{b['repo_url']}'>{html.escape(b['title'])}</a></h2>
-  <p class='meta'>Upstream: {upstream}</p>
+  <h2>{html.escape(b['title'])} <span class='status'>{html.escape(b['status'])}</span></h2>
+  <p class='meta'>{html.escape(b['training'])} · {upstream}</p>
   <p>{html.escape(b['compares'])}</p>
+  <p class='links'><a href='{b['repo_url']}'>Code and instructions</a> · <a href='{b['diff_url']}'>Changes for RDataLoader</a></p>
   <p class='meta'>Last run: {html.escape(run)}{machine}</p>
   <p><strong>{html.escape(summary)}</strong></p>
   {results_html(r)}
@@ -91,6 +106,8 @@ def site(benchmarks):
   a {{ color: var(--link); }}
   .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 4px 20px 16px; margin: 16px 0; overflow-x: auto; }}
   .meta {{ color: var(--muted); font-size: 14px; }}
+  .status {{ border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: 13px; font-weight: normal; padding: 2px 10px; vertical-align: middle; }}
+  .links {{ font-size: 14px; }}
   table.results {{ border-collapse: collapse; font-size: 14px; }}
   table.results th, table.results td {{ border: 1px solid var(--border); padding: 4px 8px; text-align: right; }}
   table.results th:first-child, table.results td:first-child {{ text-align: left; }}
@@ -102,6 +119,7 @@ def site(benchmarks):
 <a href="https://root.cern/doc/master/group__Py__ML.html">RDataLoader</a>, using the latest ROOT from
 <code>pip install root</code>. Each benchmark is a repository with an <code>rdataloader</code> branch.
 Source: <a href="https://github.com/{GITHUB_USER}/rdataloader-benchmarks">rdataloader-benchmarks</a>.</p>
+<p class='meta'>{len(benchmarks)} benchmarks. To run one, open its "Code and instructions" link.</p>
 {"".join(cards)}
 </body>
 </html>

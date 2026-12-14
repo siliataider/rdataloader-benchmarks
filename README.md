@@ -7,15 +7,15 @@ Real training workflows, each run once with its original data loading and once w
 Dashboard: https://siliataider.github.io/rdataloader-benchmarks/
 
 <!-- dashboard:start -->
-| Benchmark | Upstream | What is compared | Last run | Result |
-|---|---|---|---|---|
-| [ALICE TPC PID](https://github.com/siliataider/alice-tpc-pid/tree/rdataloader/rdataloader-benchmark) | Christian Sonnabend | TODO | not run yet |  |
-| [NEEDLE](https://github.com/siliataider/needle-sbi/tree/rdataloader/rdataloader-benchmark) | [needle-sbi/needle-sbi](https://github.com/needle-sbi/needle-sbi) | TODO | not run yet |  |
-| [MLPF](https://github.com/siliataider/particleflow/tree/rdataloader/rdataloader-benchmark) | [jpata/particleflow](https://github.com/jpata/particleflow) | TODO | not run yet |  |
-| [AdvSND calopid](https://github.com/siliataider/calopid/tree/rdataloader/rdataloader-benchmark) | [olantwin/calopid](https://github.com/olantwin/calopid) | TODO | not run yet |  |
-| [diffusion4sim (CaloDiT)](https://github.com/siliataider/diffusion4sim/tree/rdataloader/rdataloader-benchmark) | [fastsim/diffusion4sim (CERN GitLab)](https://gitlab.cern.ch/fastsim/diffusion4sim) | TODO | not run yet |  |
-| [SUSY PNN (ATLAS Open Data)](https://github.com/siliataider/susy-pnn/tree/rdataloader/rdataloader-benchmark) | Martin Foll | TODO | not run yet |  |
-| [OpenFastML](https://github.com/siliataider/OpenFastML/tree/rdataloader/rdataloader-benchmark) | [JazzyJonah/OpenFastML (fork of solarisu/OpenFastML)](https://github.com/solarisu/OpenFastML) | TODO | not run yet |  |
+| Benchmark | Training | What is compared | Original | Status | Last run | Result | Links |
+|---|---|---|---|---|---|---|---|
+| **ALICE TPC PID** | PyTorch | In-memory uproot loader vs RDataLoader (eager), 7.3M rows x 11 float columns from a TTree | original code by Christian Sonnabend | in progress | not run yet |  | [code](https://github.com/siliataider/alice-tpc-pid/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/alice-tpc-pid/compare/main...rdataloader) |
+| **SUSY PNN** | PyTorch | CSV vs Parquet vs RDataLoader, parametrised neural network on 193 ATLAS Open Data samples | original code by Martin Foll | in progress | not run yet |  | [code](https://github.com/siliataider/susy-pnn/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/susy-pnn/compare/main...rdataloader) |
+| **OpenFastML** | QKeras | uproot + awkward + Parquet vs RDataFrame + RDataLoader, quantised CNN for electron/photon classification | [solarisu/OpenFastML](https://github.com/solarisu/OpenFastML) | in progress | not run yet |  | [code](https://github.com/siliataider/OpenFastML/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/OpenFastML/compare/main...rdataloader) |
+| **AdvSND calopid** | Keras | uproot vs RDataLoader, CNN regression of the neutrino energy from detector hit maps (490k values per event) | [olantwin/calopid](https://github.com/olantwin/calopid) | in progress | not run yet |  | [code](https://github.com/siliataider/calopid/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/calopid/compare/main...rdataloader) |
+| **NEEDLE** | Lightning | dask_awkward on Parquet and on ROOT vs RDataLoader, full law/luigi training pipeline on FAIR Universe HiggsML (157M events) | [needle-sbi/needle-sbi](https://github.com/needle-sbi/needle-sbi) | in progress | not run yet |  | [code](https://github.com/siliataider/needle-sbi/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/needle-sbi/compare/main...rdataloader) |
+| **MLPF** | PyTorch | array_record + PyTorch DataLoader vs RDataLoader, machine-learned particle flow training | [jpata/particleflow](https://github.com/jpata/particleflow) | in progress | not run yet |  | [code](https://github.com/siliataider/particleflow/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/particleflow/compare/main...rdataloader) |
+| **diffusion4sim (CaloDiT)** | PyTorch + Accelerate | HDF5 vs RDataLoader, diffusion model for fast calorimeter shower simulation | [fastsim/diffusion4sim](https://gitlab.cern.ch/fastsim/diffusion4sim) | in progress | not run yet |  | [code](https://github.com/siliataider/diffusion4sim/tree/rdataloader/rdataloader-benchmark) · [changes](https://github.com/siliataider/diffusion4sim/compare/master...rdataloader) |
 <!-- dashboard:end -->
 
 ## How it is organized

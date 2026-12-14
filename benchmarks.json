@@ -6,28 +6,31 @@
     "upstream": null,
     "upstream_url": null,
     "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
+    "training": "PyTorch",
+    "compares": "In-memory uproot loader vs RDataLoader (eager), 7.3M rows x 11 float columns from a TTree",
+    "status": "in progress"
   },
   {
-    "name": "needle-sbi",
-    "title": "NEEDLE",
-    "author": null,
-    "upstream": "needle-sbi/needle-sbi",
-    "upstream_url": "https://github.com/needle-sbi/needle-sbi",
+    "name": "susy-pnn",
+    "title": "SUSY PNN",
+    "author": "Martin Foll",
+    "upstream": null,
+    "upstream_url": null,
     "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
+    "training": "PyTorch",
+    "compares": "CSV vs Parquet vs RDataLoader, parametrised neural network on 193 ATLAS Open Data samples",
+    "status": "in progress"
   },
   {
-    "name": "particleflow",
-    "title": "MLPF",
+    "name": "OpenFastML",
+    "title": "OpenFastML",
     "author": null,
-    "upstream": "jpata/particleflow",
-    "upstream_url": "https://github.com/jpata/particleflow",
+    "upstream": "solarisu/OpenFastML",
+    "upstream_url": "https://github.com/solarisu/OpenFastML",
     "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
+    "training": "QKeras",
+    "compares": "uproot + awkward + Parquet vs RDataFrame + RDataLoader, quantised CNN for electron/photon classification",
+    "status": "in progress"
   },
   {
     "name": "calopid",
@@ -36,37 +39,41 @@
     "upstream": "olantwin/calopid",
     "upstream_url": "https://github.com/olantwin/calopid",
     "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
+    "training": "Keras",
+    "compares": "uproot vs RDataLoader, CNN regression of the neutrino energy from detector hit maps (490k values per event)",
+    "status": "in progress"
+  },
+  {
+    "name": "needle-sbi",
+    "title": "NEEDLE",
+    "author": null,
+    "upstream": "needle-sbi/needle-sbi",
+    "upstream_url": "https://github.com/needle-sbi/needle-sbi",
+    "base": "main",
+    "training": "Lightning",
+    "compares": "dask_awkward on Parquet and on ROOT vs RDataLoader, full law/luigi training pipeline on FAIR Universe HiggsML (157M events)",
+    "status": "in progress"
+  },
+  {
+    "name": "particleflow",
+    "title": "MLPF",
+    "author": null,
+    "upstream": "jpata/particleflow",
+    "upstream_url": "https://github.com/jpata/particleflow",
+    "base": "main",
+    "training": "PyTorch",
+    "compares": "array_record + PyTorch DataLoader vs RDataLoader, machine-learned particle flow training",
+    "status": "in progress"
   },
   {
     "name": "diffusion4sim",
     "title": "diffusion4sim (CaloDiT)",
     "author": null,
-    "upstream": "fastsim/diffusion4sim (CERN GitLab)",
+    "upstream": "fastsim/diffusion4sim",
     "upstream_url": "https://gitlab.cern.ch/fastsim/diffusion4sim",
     "base": "master",
-    "compares": "TODO",
-    "status": "skeleton"
-  },
-  {
-    "name": "susy-pnn",
-    "title": "SUSY PNN (ATLAS Open Data)",
-    "author": "Martin Foll",
-    "upstream": null,
-    "upstream_url": null,
-    "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
-  },
-  {
-    "name": "OpenFastML",
-    "title": "OpenFastML",
-    "author": null,
-    "upstream": "JazzyJonah/OpenFastML (fork of solarisu/OpenFastML)",
-    "upstream_url": "https://github.com/solarisu/OpenFastML",
-    "base": "main",
-    "compares": "TODO",
-    "status": "skeleton"
+    "training": "PyTorch + Accelerate",
+    "compares": "HDF5 vs RDataLoader, diffusion model for fast calorimeter shower simulation",
+    "status": "in progress"
   }
 ]
