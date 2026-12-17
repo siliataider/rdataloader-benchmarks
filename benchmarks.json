@@ -4,11 +4,11 @@
     "title": "SUSY PNN",
     "experiment": "ATLAS",
     "use_case": "SM vs SUSY event classification (parameterized NN)",
-    "result": "**2.5–7.2× faster epochs** than the pandas CSV and Hugging Face Parquet pipelines with PyTorch",
+    "result": "**2.5–8.0× faster epochs** than the pandas CSV and Hugging Face Parquet pipelines with PyTorch",
     "speedup": {
       "min": 2.5,
-      "max": 7.2,
-      "what": "mean epoch time vs pandas CSV (2.5×) and Hugging Face Parquet (7.2×)"
+      "max": 8.0,
+      "what": "mean epoch time vs pandas CSV (2.5×) and Hugging Face Parquet (8.0×)"
     },
     "status": "done",
     "author": "Martin Foll",
@@ -24,10 +24,10 @@
     "title": "OpenFastML",
     "experiment": "ATLAS",
     "use_case": "e/γ trigger identification (CNN)",
-    "result": "**Conversion step eliminated** (to Parquet) **and 4.8× speedup**",
+    "result": "**Conversion step eliminated** (to Parquet) **and 2.4× faster training**",
     "speedup": {
-      "min": 4.8,
-      "max": 4.8,
+      "min": 2.4,
+      "max": 2.4,
       "what": "training time vs uproot + awkward + Parquet"
     },
     "status": "done",
@@ -44,11 +44,11 @@
     "title": "NEEDLE",
     "experiment": "CMS",
     "use_case": "Data-loading backend (NEEDLE framework)",
-    "result": "**4× faster training** than the default uproot + dask-awkward backend; native integration under discussion",
+    "result": "**2.8–6.6× faster data loading** than the Parquet and uproot dask-awkward backends, straight from the original ROOT files; native integration under discussion",
     "speedup": {
-      "min": 4.0,
-      "max": 4.0,
-      "what": "training time vs uproot + dask-awkward"
+      "min": 2.8,
+      "max": 6.6,
+      "what": "full data loader pass on 210k Delphes events vs Parquet + dask-awkward (2.8×) and uproot + dask-awkward (6.6×)"
     },
     "status": "done",
     "author": null,
@@ -56,7 +56,7 @@
     "upstream_url": "https://github.com/needle-sbi/needle-sbi",
     "base": "main",
     "training": "Lightning",
-    "compares": "dask_awkward on Parquet and on ROOT vs RDataLoader, full law/luigi training pipeline on FAIR Universe HiggsML (157M events)",
+    "compares": "dask-awkward on Parquet and on ROOT vs RDataLoader, NEEDLE's own ROOT vs Parquet benchmark on 210k Delphes events",
     "links": []
   },
   {

@@ -12,6 +12,6 @@
 <text x="563.2" y="44" font-size="28" font-weight="600" fill="#1f2328">7</text>
 <text x="563.2" y="72" font-size="13" fill="#59636e">rerunnable repositories</text>
 <rect x="730.1" y="0.5" width="169.4" height="95" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
-<text x="745.6" y="44" font-size="28" font-weight="600" fill="#1f2328">up to 7.2×</text>
+<text x="745.6" y="44" font-size="28" font-weight="600" fill="#1f2328">up to 8×</text>
 <text x="745.6" y="72" font-size="13" fill="#59636e">faster data loading</text>
 </svg>
